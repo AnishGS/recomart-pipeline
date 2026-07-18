@@ -1,0 +1,243 @@
+RECOMART PIPELINE — FULL PROJECT WALKTHROUGH
+=============================================
+A step-by-step account of everything done in this project, in the order it
+happened. Use this to explain the project to peers/reviewers.
+
+
+0. STARTING POINT
+-----------------
+Given the assignment PDF: "Data Management for Machine Learning", an
+end-to-end data pipeline for a fictional e-commerce company ("RecoMart").
+10 tasks covering ingestion -> validation -> cleaning -> features ->
+feature store -> versioning -> model training -> orchestration, plus a
+final report.
+
+
+1. ENVIRONMENT SETUP
+---------------------
+- Created a Python virtual environment (.venv/) using Python 3.12
+  (system default was 3.14, too new for some libraries)
+- Installed: pandas, scikit-learn, matplotlib, scikit-surprise (recommender
+  model), MLflow (experiment tracking), Feast (feature store), DVC (data
+  versioning), Apache Airflow (orchestration), Flask (mock API),
+  great_expectations, reportlab (PDF generation)
+
+
+2. GETTING REAL DATA
+---------------------
+- Initially considered MovieLens, then swapped to real e-commerce data
+- Downloaded two files directly from Stanford's SNAP mirror (no login needed):
+    reviews_Musical_Instruments_5.json.gz  -> 10,261 real Amazon customer
+                                               reviews (ratings 1-5)
+    meta_Musical_Instruments.json.gz       -> real Amazon product catalog
+                                               metadata
+- Saved as: data/source/amazonRaw/reviews_MI_5.json and data/source/amazonRaw/meta_MI.json
+
+
+3. CONVERTING DATA INTO RECOMART'S FORMAT
+-------------------------------------------
+- Wrote build_source_files.py: reads the raw Amazon files from
+  data/source/amazonRaw/ (input), converts string IDs into small integers,
+  and writes two clean files the pipeline expects, directly in data/source/
+  (output) — kept separate from the raw input so it's obvious what was
+  downloaded vs. what was generated:
+    data/source/_src_u.data          (ratings, tab-separated)
+    data/source/_src_products.jsonl  (product catalog, one JSON object/line)
+
+
+4. TASK 2 — DATA COLLECTION AND INGESTION  (folder: dataCollectionIngestion/)
+------------------------------------------------------------------------------
+- mock_api_server.py: small Flask app serving the product catalog over HTTP,
+  standing in for RecoMart's real product API (port 5050 — port 5000 was
+  taken by macOS AirPlay). Loads data/source/_src_products.jsonl into
+  memory and exposes /api/health, /api/products (paginated), and
+  /api/products/<id>.
+- ingest_ratings.py: reads data/source/_src_u.data directly (a file-drop
+  style source — simulates an upstream system dropping a CSV/data file
+  periodically, e.g. into S3 or a shared folder)
+- ingest_products.py: makes real HTTP GET requests to mock_api_server.py,
+  paginating through all 900 products 50 at a time (simulates pulling from
+  a live external/partner API — a different ingestion pattern on purpose,
+  to demonstrate both "file source" and "API source" per the assignment's
+  wording)
+- ingestion_utils.py (renamed from common.py): shared module both ingestion
+  scripts import — NOT run directly. Provides:
+    - logging (writes to logs/ingestion.log + terminal)
+    - retry-with-backoff (auto-retries failed fetches, logs each attempt)
+    - partitioned output path building (keeps both scripts' output in the
+      same dt=YYYY-MM-DD folder structure)
+    - --loop/--interval-seconds self-scheduling so either script can run
+      once or refetch forever on its own, with no external trigger needed
+- Tested both success and deliberate failure (missing file) to prove
+  retry+logging works — logs land in logs/ingestion.log
+
+Ran these, produced:
+  data/raw/clickstream/ratings/dt=2026-07-18/ratings_<timestamp>.parquet   (10,261 rows)
+  data/raw/catalog_api/products/dt=2026-07-18/products_<timestamp>.parquet (900 rows)
+
+
+5. TASK 3 — RAW DATA STORAGE
+----------------------------------------------------------
+- No dedicated code folder or script — just the partitioned folder
+  structure above (source -> type -> date), documented in
+  data/raw/README.md
+
+
+6. TASK 4 — DATA PROFILING AND VALIDATION  (folder: dataProfilingValidation/)
+--------------------------------------------------------------------------------
+- validate.py: checks schema correctness, missing values, duplicates, and
+  range checks (ratings must be 1-5)
+- md_to_pdf.py: converts the markdown report to PDF (via reportlab, since
+  the system had no LaTeX engine for pandoc)
+
+Ran it, produced: data/reports/quality/data_quality_report.{md,json,pdf}
+Caught one real issue: a product missing a release date (doesn't exist in
+this dataset at all, called out honestly rather than faked).
+
+
+7. TASK 5 — DATA PREPARATION  (folder: dataPreparation/)
+------------------------------------------------------------
+- prepare_and_eda.py: cleans data (dedupes, encodes categories, normalizes
+  numbers), then generates 4 exploratory charts
+
+Ran it, produced:
+  data/processed/ratings_prepared.parquet
+  data/processed/products_prepared.parquet
+  data/reports/eda/{rating_distribution, item_popularity_top20,
+                     user_activity_distribution, sparsity_heatmap_sample}.png
+
+Key finding: 1,429 users, 900 products, 99.2% sparsity (realistic for
+e-commerce).
+
+
+8. TASK 6 — FEATURE ENGINEERING  (folder: featureEngineeringTransformation/)
+---------------------------------------------------------------------------------
+- schema.sql: defines 3 SQL tables — user_features, item_features,
+  item_cooccurrence
+- build_features.py: computes user activity frequency, average rating per
+  user/product, and product co-occurrence (which products get bought
+  together)
+
+Ran it, produced: data/features/recomart_features.db
+  (1,429 user rows, 900 item rows, 19,595 co-occurrence pairs)
+
+
+9. TASK 7 — FEATURE STORE  (folder: featureStore/)
+-------------------------------------------------------
+- export_for_feast.py: exports SQLite features into Parquet (Feast's
+  preferred format)
+- feature_repo/: Feast's config — entities (user, item), two feature views
+- retrieval_demo.py: proves two retrieval modes work — online (fast lookup
+  for live recommendations) and historical (point-in-time correct, for
+  training)
+
+Ran: feast apply (registers schema) -> feast materialize-incremental
+(loads values into online store) -> retrieval_demo.py (confirmed both
+retrieval modes return real data)
+
+
+10. TASK 8 — DATA VERSIONING  (docs: data/README.md)
+--------------------------------------------------------------------
+- Initialized Git and DVC locally in the project
+- Ran: dvc add data/raw data/processed
+  -> produced data/raw.dvc and data/processed.dvc (pointer files that let
+     you snapshot/restore data versions)
+- IMPORTANT: nothing has been committed to git. This was left uncommitted
+  on purpose, per explicit instruction — set up locally, waiting for you
+  to decide when/whether to commit.
+
+
+11. TASK 9 — MODEL TRAINING  (folder: modelTrainingEvaluation/)
+---------------------------------------------------------------------
+- train.py: trains an SVD (matrix factorization) collaborative-filtering
+  model using scikit-surprise, tracks everything in MLflow
+- inference_api.py: a Flask API that serves live recommendations from the
+  trained model (GET /recommend/<user_id>) — added specifically because the
+  assignment asks for a "deployable model AND inference interface", not
+  just a saved file
+
+Ran train.py, produced:
+  data/models/svd_model.pkl        (the trained model)
+  data/models/mlflow.db            (every experiment run: params, metrics)
+  data/reports/model/model_performance_report.md
+
+Results: RMSE 0.85, Precision@10 0.87, Recall@10 0.92, NDCG@10 0.91
+
+Tested the inference API live: asked it to recommend products for user 1,
+got back real product titles and predicted ratings.
+
+
+12. TASK 10 — PIPELINE ORCHESTRATION  (folder: pipelineOrchestration/)
+------------------------------------------------------------------------------
+- dags/recomart_pipeline_dag.py: an Airflow DAG chaining everything above
+  into one automated flow — start mock API -> ingest ratings + products ->
+  validate -> clean/EDA -> build features -> export to Feast -> apply ->
+  materialize -> train model
+- Ran it with "airflow dags test" multiple times (after every
+  restructuring) — all 10 tasks succeeded every single time
+- Proof log: pipelineOrchestration/logs/successful_dag_run.log
+
+
+13. THE FINAL REPORT  (folder: submission/)
+--------------------------------------------------
+- FINAL_REPORT_TEMPLATE.md: has every section the assignment's submission
+  checklist demands (problem statement, objectives, data sources with
+  attributes, methodology, implementation table, results with real
+  numbers, conclusion) — pre-filled with actual results from the runs
+  above.
+- Still needs (only you can do these): team names, screenshots, and two
+  Google Drive links (video + zip)
+
+
+14. FOLDER REORGANIZATION (the last few changes)
+----------------------------------------------------
+- First organized everything into numbered folders matching the
+  assignment's own task numbers (e.g. "2. Data Collection and Ingestion")
+- Then removed the numbers and spaces -> renamed everything to camelCase
+  (dataCollectionIngestion, pipelineOrchestration, etc.)
+- Then separated code from data entirely -> moved every actual data file
+  (parquet, databases, models, reports) into one shared data/ folder, so
+  all the task folders now contain ONLY code
+- Along the way, caught and fixed a couple of real bugs this surfaced (a
+  script that hardcoded an old folder name and silently wrote its output
+  to the wrong place)
+- Re-ran the entire pipeline end-to-end after every single change to make
+  sure nothing broke — it hasn't, verified as of the last run
+
+
+15. FOLLOW-UP CLEANUPS
+--------------------------
+- Split data/source/ into data/source/amazonRaw/ (the two raw Amazon
+  downloads) vs. data/source/ directly (the converted _src_u.data /
+  _src_products.jsonl) — makes it visually obvious which files are
+  "downloaded" and which are "generated by our own script"
+- Renamed common.py -> ingestion_utils.py for a more descriptive name
+  (it's shared code both ingestion scripts import, not something you run)
+- Removed 3 near-empty top-level folders that existed only to match
+  assignment task numbers with no actual code in them: problemFormulation/
+  (was empty), rawDataStorage/ (just a README), dataVersioningLineage/
+  (just a README). Their docs moved to sit next to the data they describe
+  instead: data/raw/README.md and data/README.md. Tasks 1, 3, and 8 don't
+  need their own code folder since there's nothing to run for them beyond
+  what Tasks 2/5/9 already produce.
+- Re-verified the full pipeline + Airflow DAG again after every change —
+  still all green
+
+
+HELPER FILES AT PROJECT ROOT
+------------------------------
+  data_reader.py         — run "python data_reader.py" to print a snapshot
+                           of the raw data, cleaned data, features, and
+                           quality report all in one go, no coding needed
+  ASSIGNMENT_MAPPING.txt — quick reference mapping every assignment task
+                           number to its exact folder/script/output
+  PROJECT_WALKTHROUGH.txt — this file
+
+
+WHAT'S LEFT (needs you personally):
+--------------------------------------
+  - Fill team member names/IDs into the report
+  - Record 5-10 min demo video
+  - Zip the project, upload video + zip to Google Drive
+    (link accessible to any BITS ID)
+  - Decide whether/when to git commit (nothing committed so far)

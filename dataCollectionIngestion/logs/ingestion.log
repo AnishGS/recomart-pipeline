@@ -1,0 +1,14 @@
+2026-07-18 10:31:46,703 | INFO | __main__ | Starting ratings ingestion from /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/source/_src_u.data
+2026-07-18 10:31:46,748 | INFO | __main__ | Ratings ingestion SUCCESS: 10261 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/clickstream/ratings/dt=2026-07-18/ratings_20260718T050146Z.parquet
+2026-07-18 10:31:47,036 | INFO | __main__ | Starting product catalog ingestion from http://localhost:5050
+2026-07-18 10:31:47,077 | INFO | __main__ | Product ingestion SUCCESS: 900 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/catalog_api/products/dt=2026-07-18/products_20260718T050147Z.parquet
+2026-07-18 12:01:31,876 | INFO | __main__ | Starting ratings ingestion from /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/source/_src_u.data
+2026-07-18 12:01:31,928 | INFO | __main__ | Ratings ingestion SUCCESS: 10261 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/clickstream/ratings/dt=2026-07-18/ratings_20260718T063131Z.parquet
+2026-07-18 12:01:32,228 | INFO | __main__ | Starting product catalog ingestion from http://localhost:5050
+2026-07-18 12:01:32,264 | INFO | __main__ | Product ingestion SUCCESS: 900 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/catalog_api/products/dt=2026-07-18/products_20260718T063132Z.parquet
+2026-07-18 12:02:05,347 | INFO | __main__ | Starting ratings ingestion from /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/source/_src_u.data
+2026-07-18 12:02:05,397 | INFO | __main__ | Ratings ingestion SUCCESS: 10261 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/clickstream/ratings/dt=2026-07-18/ratings_20260718T063205Z.parquet
+2026-07-18 12:02:05,694 | INFO | __main__ | Starting product catalog ingestion from http://localhost:5050
+2026-07-18 12:02:05,730 | INFO | __main__ | Product ingestion SUCCESS: 900 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/catalog_api/products/dt=2026-07-18/products_20260718T063205Z.parquet
+2026-07-18 12:12:29,048 | INFO | __main__ | Starting ratings ingestion from /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/source/_src_u.data
+2026-07-18 12:12:29,092 | INFO | __main__ | Ratings ingestion SUCCESS: 10261 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/clickstream/ratings/dt=2026-07-18/ratings_20260718T064229Z.parquet

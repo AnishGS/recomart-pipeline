@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-07-18T06:32:06.101757+00:00",
+  "ratings": {
+    "source_file": "/Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/clickstream/ratings/dt=2026-07-18/ratings_20260718T063205Z.parquet",
+    "schema": {
+      "dataset": "ratings",
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_mismatches": {},
+      "schema_ok": true
+    },
+    "completeness": {
+      "row_count": 10261,
+      "missing_values_by_column": {},
+      "total_missing_cells": 0,
+      "duplicate_rows": 0
+    },
+    "range_checks": {
+      "rating_out_of_1_5": 0,
+      "negative_timestamp": 0,
+      "duplicate_user_item_pairs": 0
+    }
+  },
+  "products": {
+    "source_file": "/Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/catalog_api/products/dt=2026-07-18/products_20260718T063205Z.parquet",
+    "schema": {
+      "dataset": "products",
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_mismatches": {},
+      "schema_ok": true
+    },
+    "completeness": {
+      "row_count": 900,
+      "missing_values_by_column": {},
+      "total_missing_cells": 0,
+      "duplicate_rows": 0
+    },
+    "format_checks": {
+      "blank_title": 0,
+      "missing_release_date": 0,
+      "duplicate_product_id": 0
+    }
+  }
+}

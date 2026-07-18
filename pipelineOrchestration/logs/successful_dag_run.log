@@ -1,0 +1,380 @@
+/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-07-18T12:02:01.788+0530] {dagbag.py:588} INFO - Filling up the DagBag from /Users/anish/Desktop/DM4ML-Assignment-RecoMart/pipelineOrchestration/dags
+[2026-07-18T12:02:01.803+0530] {dag.py:4435} INFO - dagrun id: recomart_pipeline
+[2026-07-18T12:02:01.806+0530] {dag.py:4451} INFO - created dagrun <DagRun recomart_pipeline @ 2026-07-19 00:00:00+00:00: manual__2026-07-19T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-07-18T12:02:01.813+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=start_mock_product_api map_index=-1
+[2026-07-18T12:02:01.813+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.start_mock_product_api manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:01,832] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='start_mock_product_api' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:01.832+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='start_mock_product_api' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:01.834+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:01,847] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:01.847+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:01,848] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'pgrep -f mock_api_server.py || (nohup /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataCollectionIngestion/scripts/mock_api_server.py > /tmp/recomart_mock_api.log 2>&1 &) ; sleep 3']
+[2026-07-18T12:02:01.848+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'pgrep -f mock_api_server.py || (nohup /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataCollectionIngestion/scripts/mock_api_server.py > /tmp/recomart_mock_api.log 2>&1 &) ; sleep 3']
+[2026-07-18 12:02:01,852] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:01.852+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:04,877] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:04.877+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:04.893+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:04.894+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=start_mock_product_api, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063204
+[2026-07-18T12:02:04.898+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=start_mock_product_api map_index=-1
+[2026-07-18T12:02:04.905+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_ratings map_index=-1
+[2026-07-18T12:02:04.906+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.ingest_ratings manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:04,914] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='ingest_ratings' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:04.914+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='ingest_ratings' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:04.914+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:04,914] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:04.914+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:04,915] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataCollectionIngestion/scripts/ingest_ratings.py']
+[2026-07-18T12:02:04.915+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataCollectionIngestion/scripts/ingest_ratings.py']
+[2026-07-18 12:02:04,919] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:04.919+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:05,347] {subprocess.py:106} INFO - 2026-07-18 12:02:05,347 | INFO | __main__ | Starting ratings ingestion from /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/source/_src_u.data
+[2026-07-18T12:02:05.347+0530] {subprocess.py:106} INFO - 2026-07-18 12:02:05,347 | INFO | __main__ | Starting ratings ingestion from /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/source/_src_u.data
+[2026-07-18 12:02:05,397] {subprocess.py:106} INFO - 2026-07-18 12:02:05,397 | INFO | __main__ | Ratings ingestion SUCCESS: 10261 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/clickstream/ratings/dt=2026-07-18/ratings_20260718T063205Z.parquet
+[2026-07-18T12:02:05.397+0530] {subprocess.py:106} INFO - 2026-07-18 12:02:05,397 | INFO | __main__ | Ratings ingestion SUCCESS: 10261 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/clickstream/ratings/dt=2026-07-18/ratings_20260718T063205Z.parquet
+[2026-07-18 12:02:05,427] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:05.427+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:05.431+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:05.431+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=ingest_ratings, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063205
+[2026-07-18T12:02:05.433+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_ratings map_index=-1
+[2026-07-18T12:02:05.433+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_products map_index=-1
+[2026-07-18T12:02:05.433+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.ingest_products manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:05,439] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='ingest_products' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:05.439+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='ingest_products' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:05.439+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:05,439] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:05.439+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:05,440] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataCollectionIngestion/scripts/ingest_products.py']
+[2026-07-18T12:02:05.440+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataCollectionIngestion/scripts/ingest_products.py']
+[2026-07-18 12:02:05,443] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:05.443+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:05,694] {subprocess.py:106} INFO - 2026-07-18 12:02:05,694 | INFO | __main__ | Starting product catalog ingestion from http://localhost:5050
+[2026-07-18T12:02:05.694+0530] {subprocess.py:106} INFO - 2026-07-18 12:02:05,694 | INFO | __main__ | Starting product catalog ingestion from http://localhost:5050
+[2026-07-18 12:02:05,730] {subprocess.py:106} INFO - 2026-07-18 12:02:05,730 | INFO | __main__ | Product ingestion SUCCESS: 900 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/catalog_api/products/dt=2026-07-18/products_20260718T063205Z.parquet
+[2026-07-18T12:02:05.730+0530] {subprocess.py:106} INFO - 2026-07-18 12:02:05,730 | INFO | __main__ | Product ingestion SUCCESS: 900 rows -> /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/raw/catalog_api/products/dt=2026-07-18/products_20260718T063205Z.parquet
+[2026-07-18 12:02:05,760] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:05.760+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:05.764+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:05.764+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=ingest_products, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063205
+[2026-07-18T12:02:05.766+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_products map_index=-1
+[2026-07-18T12:02:05.771+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate_data map_index=-1
+[2026-07-18T12:02:05.771+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.validate_data manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:05,777] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:05.777+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:05.777+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:05,777] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:05.777+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:05,777] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataProfilingValidation/validate.py']
+[2026-07-18T12:02:05.777+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataProfilingValidation/validate.py']
+[2026-07-18 12:02:05,780] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:05.780+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:06,106] {subprocess.py:106} INFO - Wrote /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/quality/data_quality_report.json
+[2026-07-18T12:02:06.106+0530] {subprocess.py:106} INFO - Wrote /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/quality/data_quality_report.json
+[2026-07-18 12:02:06,106] {subprocess.py:106} INFO - Wrote /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/quality/data_quality_report.md
+[2026-07-18T12:02:06.106+0530] {subprocess.py:106} INFO - Wrote /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/quality/data_quality_report.md
+[2026-07-18 12:02:06,141] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:06.141+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:06.145+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:06.145+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=validate_data, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063206
+[2026-07-18T12:02:06.147+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate_data map_index=-1
+[2026-07-18T12:02:06.151+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare_and_eda map_index=-1
+[2026-07-18T12:02:06.151+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.prepare_and_eda manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:06,157] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='prepare_and_eda' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:06.157+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='prepare_and_eda' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:06.157+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:06,157] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:06.157+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:06,157] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataPreparation/prepare_and_eda.py']
+[2026-07-18T12:02:06.157+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/dataPreparation/prepare_and_eda.py']
+[2026-07-18 12:02:06,161] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:06.161+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:07,955] {subprocess.py:106} INFO - Prepared dataset saved to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/processed
+[2026-07-18T12:02:07.955+0530] {subprocess.py:106} INFO - Prepared dataset saved to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/processed
+[2026-07-18 12:02:07,956] {subprocess.py:106} INFO - EDA plots + summary saved to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/eda
+[2026-07-18T12:02:07.956+0530] {subprocess.py:106} INFO - EDA plots + summary saved to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/eda
+[2026-07-18 12:02:07,956] {subprocess.py:106} INFO - {'n_users': 1429, 'n_items': 900, 'n_interactions': 10261, 'sparsity_pct': 99.2022, 'avg_ratings_per_user': 7.18, 'avg_ratings_per_item': 11.4}
+[2026-07-18T12:02:07.956+0530] {subprocess.py:106} INFO - {'n_users': 1429, 'n_items': 900, 'n_interactions': 10261, 'sparsity_pct': 99.2022, 'avg_ratings_per_user': 7.18, 'avg_ratings_per_item': 11.4}
+[2026-07-18 12:02:08,072] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:08.072+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:08.077+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:08.078+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=prepare_and_eda, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063208
+[2026-07-18T12:02:08.079+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare_and_eda map_index=-1
+[2026-07-18T12:02:08.083+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=build_features map_index=-1
+[2026-07-18T12:02:08.083+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.build_features manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:08,089] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='build_features' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:08.089+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='build_features' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:08.089+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:08,089] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:08.089+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:08,089] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureEngineeringTransformation/build_features.py']
+[2026-07-18T12:02:08.089+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureEngineeringTransformation/build_features.py']
+[2026-07-18 12:02:08,093] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:08.093+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:08,412] {subprocess.py:106} INFO - Wrote 1429 user_features, 900 item_features, 19595 item_cooccurrence rows to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/features/recomart_features.db
+[2026-07-18T12:02:08.412+0530] {subprocess.py:106} INFO - Wrote 1429 user_features, 900 item_features, 19595 item_cooccurrence rows to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/features/recomart_features.db
+[2026-07-18 12:02:08,438] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:08.438+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:08.443+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:08.443+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=build_features, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063208
+[2026-07-18T12:02:08.445+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=build_features map_index=-1
+[2026-07-18T12:02:08.448+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=export_for_feast map_index=-1
+[2026-07-18T12:02:08.448+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.export_for_feast manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:08,455] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='export_for_feast' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:08.455+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='export_for_feast' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:08.456+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:08,456] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:08.456+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:08,456] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/export_for_feast.py']
+[2026-07-18T12:02:08.456+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/export_for_feast.py']
+[2026-07-18 12:02:08,460] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:08.460+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:08,732] {subprocess.py:106} INFO - Exported 1429 user rows, 900 item rows to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo/data
+[2026-07-18T12:02:08.732+0530] {subprocess.py:106} INFO - Exported 1429 user rows, 900 item rows to /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo/data
+[2026-07-18 12:02:08,759] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:08.759+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:08.763+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:08.763+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=export_for_feast, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063208
+[2026-07-18T12:02:08.765+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=export_for_feast map_index=-1
+[2026-07-18T12:02:08.770+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=feast_apply map_index=-1
+[2026-07-18T12:02:08.770+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.feast_apply manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:08,777] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='feast_apply' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:08.777+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='feast_apply' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:08.777+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:08,777] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:08.777+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:08,778] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'cd /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo && /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/feast apply']
+[2026-07-18T12:02:08.778+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'cd /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo && /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/feast apply']
+[2026-07-18 12:02:08,781] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:08.781+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:10,974] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/repo_config.py:420: DeprecationWarning: The serialization version below 3 are deprecated. Specifying `entity_key_serialization_version` to 3 is recommended.
+[2026-07-18T12:02:10.974+0530] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/repo_config.py:420: DeprecationWarning: The serialization version below 3 are deprecated. Specifying `entity_key_serialization_version` to 3 is recommended.
+[2026-07-18 12:02:10,974] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18T12:02:10.974+0530] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18 12:02:10,975] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo/definitions.py:17: DeprecationWarning: Entity value_type will be mandatory in the next release. Please specify a value_type for entity 'user_id'.
+[2026-07-18T12:02:10.975+0530] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo/definitions.py:17: DeprecationWarning: Entity value_type will be mandatory in the next release. Please specify a value_type for entity 'user_id'.
+[2026-07-18 12:02:10,975] {subprocess.py:106} INFO -   user = Entity(name="user_id", join_keys=["user_id"])
+[2026-07-18T12:02:10.975+0530] {subprocess.py:106} INFO -   user = Entity(name="user_id", join_keys=["user_id"])
+[2026-07-18 12:02:10,975] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo/definitions.py:18: DeprecationWarning: Entity value_type will be mandatory in the next release. Please specify a value_type for entity 'item_id'.
+[2026-07-18T12:02:10.975+0530] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo/definitions.py:18: DeprecationWarning: Entity value_type will be mandatory in the next release. Please specify a value_type for entity 'item_id'.
+[2026-07-18 12:02:10,975] {subprocess.py:106} INFO -   item = Entity(name="item_id", join_keys=["item_id"])
+[2026-07-18T12:02:10.975+0530] {subprocess.py:106} INFO -   item = Entity(name="item_id", join_keys=["item_id"])
+[2026-07-18 12:02:10,986] {subprocess.py:106} INFO - No project found in the repository. Using project name recomart defined in feature_store.yaml
+[2026-07-18T12:02:10.986+0530] {subprocess.py:106} INFO - No project found in the repository. Using project name recomart defined in feature_store.yaml
+[2026-07-18 12:02:10,986] {subprocess.py:106} INFO - Applying changes for project recomart
+[2026-07-18T12:02:10.986+0530] {subprocess.py:106} INFO - Applying changes for project recomart
+[2026-07-18 12:02:10,986] {subprocess.py:106} INFO - Updated feature view item_features
+[2026-07-18T12:02:10.986+0530] {subprocess.py:106} INFO - Updated feature view item_features
+[2026-07-18 12:02:10,986] {subprocess.py:106} INFO - 	batch_source: name: "item_features_source"
+[2026-07-18T12:02:10.986+0530] {subprocess.py:106} INFO - 	batch_source: name: "item_features_source"
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO - meta {
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO - meta {
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -     nanos: 679153000
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -     nanos: 679153000
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -     nanos: 679153000
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -     nanos: 679153000
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO - file_options {
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO - file_options {
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO -   uri: "data/item_features.parquet"
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO -   uri: "data/item_features.parquet"
+[2026-07-18 12:02:10,987] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.987+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -  -> name: "item_features_source"
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -  -> name: "item_features_source"
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - meta {
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - meta {
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -     nanos: 975392000
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -     nanos: 975392000
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -     nanos: 975392000
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -     nanos: 975392000
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - file_options {
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - file_options {
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO -   uri: "data/item_features.parquet"
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO -   uri: "data/item_features.parquet"
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,988] {subprocess.py:106} INFO - 
+[2026-07-18T12:02:10.988+0530] {subprocess.py:106} INFO - 
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - Updated feature view user_features
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - Updated feature view user_features
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - 	batch_source: name: "user_features_source"
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - 	batch_source: name: "user_features_source"
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - meta {
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - meta {
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -     nanos: 679099000
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -     nanos: 679099000
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -     seconds: 1784350911
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -     nanos: 679099000
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -     nanos: 679099000
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - file_options {
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - file_options {
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO -   uri: "data/user_features.parquet"
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO -   uri: "data/user_features.parquet"
+[2026-07-18 12:02:10,989] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.989+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -  -> name: "user_features_source"
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -  -> name: "user_features_source"
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - type: BATCH_FILE
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - timestamp_field: "event_timestamp"
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - data_source_class_type: "feast.infra.offline_stores.file_source.FileSource"
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - meta {
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - meta {
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -   created_timestamp {
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -     nanos: 975339000
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -     nanos: 975339000
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -   last_updated_timestamp {
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -     seconds: 1784356330
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -     nanos: 975339000
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -     nanos: 975339000
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -   }
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -   }
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - file_options {
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - file_options {
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO -   uri: "data/user_features.parquet"
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO -   uri: "data/user_features.parquet"
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - }
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - }
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - 
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - 
+[2026-07-18 12:02:10,990] {subprocess.py:106} INFO - 
+[2026-07-18T12:02:10.990+0530] {subprocess.py:106} INFO - 
+[2026-07-18 12:02:10,991] {subprocess.py:106} INFO - No changes to infrastructure
+[2026-07-18T12:02:10.991+0530] {subprocess.py:106} INFO - No changes to infrastructure
+[2026-07-18 12:02:11,163] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:11.163+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:11.168+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:11.168+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=feast_apply, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063211
+[2026-07-18T12:02:11.170+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=feast_apply map_index=-1
+[2026-07-18T12:02:11.174+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=feast_materialize map_index=-1
+[2026-07-18T12:02:11.174+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.feast_materialize manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:11,181] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='feast_materialize' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:11.181+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='feast_materialize' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:11.181+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:11,181] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:11.181+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:11,182] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'cd /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo && /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/feast materialize-incremental $(date -u +%Y-%m-%dT%H:%M:%S)']
+[2026-07-18T12:02:11.182+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'cd /Users/anish/Desktop/DM4ML-Assignment-RecoMart/featureStore/feature_repo && /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/feast materialize-incremental $(date -u +%Y-%m-%dT%H:%M:%S)']
+[2026-07-18 12:02:11,185] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:11.185+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:13,232] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/repo_config.py:420: DeprecationWarning: The serialization version below 3 are deprecated. Specifying `entity_key_serialization_version` to 3 is recommended.
+[2026-07-18T12:02:13.232+0530] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/repo_config.py:420: DeprecationWarning: The serialization version below 3 are deprecated. Specifying `entity_key_serialization_version` to 3 is recommended.
+[2026-07-18 12:02:13,232] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18T12:02:13.232+0530] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18 12:02:13,266] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/infra/key_encoding_utils.py:146: UserWarning: Serialization of entity key with version < 3 is removed. Please use version 3 by setting entity_key_serialization_version=3.To reserializa your online store featrues refer -  https://github.com/feast-dev/feast/blob/master/docs/how-to-guides/entity-reserialization-of-from-v2-to-v3.md
+[2026-07-18T12:02:13.266+0530] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/infra/key_encoding_utils.py:146: UserWarning: Serialization of entity key with version < 3 is removed. Please use version 3 by setting entity_key_serialization_version=3.To reserializa your online store featrues refer -  https://github.com/feast-dev/feast/blob/master/docs/how-to-guides/entity-reserialization-of-from-v2-to-v3.md
+[2026-07-18 12:02:13,266] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18T12:02:13.266+0530] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18 12:02:13,296] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/infra/key_encoding_utils.py:146: UserWarning: Serialization of entity key with version < 3 is removed. Please use version 3 by setting entity_key_serialization_version=3.To reserializa your online store featrues refer -  https://github.com/feast-dev/feast/blob/master/docs/how-to-guides/entity-reserialization-of-from-v2-to-v3.md
+[2026-07-18T12:02:13.296+0530] {subprocess.py:106} INFO - /Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/lib/python3.12/site-packages/feast/infra/key_encoding_utils.py:146: UserWarning: Serialization of entity key with version < 3 is removed. Please use version 3 by setting entity_key_serialization_version=3.To reserializa your online store featrues refer -  https://github.com/feast-dev/feast/blob/master/docs/how-to-guides/entity-reserialization-of-from-v2-to-v3.md
+[2026-07-18 12:02:13,296] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18T12:02:13.296+0530] {subprocess.py:106} INFO -   warnings.warn(
+[2026-07-18 12:02:13,309] {subprocess.py:106} INFO - Materializing [1m[32m2[0m feature views to [1m[32m2026-07-18 06:32:11+00:00[0m into the [1m[32msqlite[0m online store.
+[2026-07-18T12:02:13.309+0530] {subprocess.py:106} INFO - Materializing [1m[32m2[0m feature views to [1m[32m2026-07-18 06:32:11+00:00[0m into the [1m[32msqlite[0m online store.
+[2026-07-18 12:02:13,310] {subprocess.py:106} INFO - 
+[2026-07-18T12:02:13.310+0530] {subprocess.py:106} INFO - 
+[2026-07-18 12:02:13,310] {subprocess.py:106} INFO - [1m[32muser_features[0m from [1m[32m2026-07-18 05:01:51+00:00[0m to [1m[32m2026-07-18 06:32:11+00:00[0m:
+[2026-07-18T12:02:13.310+0530] {subprocess.py:106} INFO - [1m[32muser_features[0m from [1m[32m2026-07-18 05:01:51+00:00[0m to [1m[32m2026-07-18 06:32:11+00:00[0m:
+[2026-07-18 12:02:13,310] {subprocess.py:106} INFO - [1m[32mitem_features[0m from [1m[32m2026-07-18 05:01:51+00:00[0m to [1m[32m2026-07-18 06:32:11+00:00[0m:
+[2026-07-18T12:02:13.310+0530] {subprocess.py:106} INFO - [1m[32mitem_features[0m from [1m[32m2026-07-18 05:01:51+00:00[0m to [1m[32m2026-07-18 06:32:11+00:00[0m:
+[2026-07-18 12:02:13,492] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:13.492+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:13.497+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:13.497+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=feast_materialize, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063213
+[2026-07-18T12:02:13.499+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=feast_materialize map_index=-1
+[2026-07-18T12:02:13.503+0530] {dag.py:4396} INFO - [DAG TEST] starting task_id=train_model map_index=-1
+[2026-07-18T12:02:13.503+0530] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: recomart_pipeline.train_model manual__2026-07-19T00:00:00+00:00 [scheduled]>
+[2026-07-18 12:02:13,509] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='train_model' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:13.509+0530] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='recomart-data-platform' AIRFLOW_CTX_DAG_ID='recomart_pipeline' AIRFLOW_CTX_TASK_ID='train_model' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-19T00:00:00+00:00'
+[2026-07-18T12:02:13.509+0530] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-18 12:02:13,509] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18T12:02:13.509+0530] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/hq/23p260f97434m69nkjdhb89c0000gn/T
+[2026-07-18 12:02:13,510] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/modelTrainingEvaluation/train.py']
+[2026-07-18T12:02:13.510+0530] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', '/Users/anish/Desktop/DM4ML-Assignment-RecoMart/.venv/bin/python /Users/anish/Desktop/DM4ML-Assignment-RecoMart/modelTrainingEvaluation/train.py']
+[2026-07-18 12:02:13,513] {subprocess.py:99} INFO - Output:
+[2026-07-18T12:02:13.513+0530] {subprocess.py:99} INFO - Output:
+[2026-07-18 12:02:14,707] {subprocess.py:106} INFO - MLflow run_id: 6d6a4c0d92924f669d2aecebbb5a4bdd
+[2026-07-18T12:02:14.707+0530] {subprocess.py:106} INFO - MLflow run_id: 6d6a4c0d92924f669d2aecebbb5a4bdd
+[2026-07-18 12:02:14,707] {subprocess.py:106} INFO - RMSE=0.8502  MAE=0.6340
+[2026-07-18T12:02:14.707+0530] {subprocess.py:106} INFO - RMSE=0.8502  MAE=0.6340
+[2026-07-18 12:02:14,707] {subprocess.py:106} INFO - Precision@10=0.8717  Recall@10=0.9187  NDCG@10=0.9057
+[2026-07-18T12:02:14.707+0530] {subprocess.py:106} INFO - Precision@10=0.8717  Recall@10=0.9187  NDCG@10=0.9057
+[2026-07-18 12:02:14,707] {subprocess.py:106} INFO - Wrote /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/model/model_performance_report.md
+[2026-07-18T12:02:14.707+0530] {subprocess.py:106} INFO - Wrote /Users/anish/Desktop/DM4ML-Assignment-RecoMart/data/reports/model/model_performance_report.md
+[2026-07-18 12:02:14,890] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:14.890+0530] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-18T12:02:14.894+0530] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-18T12:02:14.894+0530] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=recomart_pipeline, task_id=train_model, run_id=manual__2026-07-19T00:00:00+00:00, execution_date=20260719T000000, start_date=, end_date=20260718T063214
+[2026-07-18T12:02:14.896+0530] {dag.py:4410} INFO - [DAG TEST] end task task_id=train_model map_index=-1
+[2026-07-18T12:02:14.897+0530] {dagrun.py:854} INFO - Marking run <DagRun recomart_pipeline @ 2026-07-19 00:00:00+00:00: manual__2026-07-19T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-07-18T12:02:14.897+0530] {dagrun.py:905} INFO - DagRun Finished: dag_id=recomart_pipeline, execution_date=2026-07-19 00:00:00+00:00, run_id=manual__2026-07-19T00:00:00+00:00, run_start_date=2026-07-19 00:00:00+00:00, run_end_date=2026-07-18 06:32:14.897479+00:00, run_duration=-62865.102521, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-07-18 00:00:00+00:00, data_interval_end=2026-07-19 00:00:00+00:00, dag_hash=None

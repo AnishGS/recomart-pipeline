@@ -1,0 +1,103 @@
+RECOMART PIPELINE — ASSIGNMENT TASK MAP
+=========================================
+Code lives in task-named camelCase folders (no numbers/spaces). All data
+artifacts (raw, processed, features, models, reports) live together under
+data/, separate from code.
+
+data/
+├── raw/                 (Task 3 output — partitioned raw parquet)
+├── processed/           (Task 5 output — cleaned parquet)
+├── source/               (Task 2 input — Amazon source files, converted RecoMart source files)
+├── features/            (Task 6 output — recomart_features.db)
+├── models/               (Task 9 output — mlflow.db, svd_model.pkl)
+├── raw.dvc / processed.dvc   (Task 8 — DVC pointers)
+└── reports/
+    ├── quality/          (Task 4 output — data_quality_report.*)
+    ├── eda/              (Task 5 output — plots + eda_summary.md)
+    └── model/            (Task 9 output — model_performance_report.md)
+
+TASK 1 — Problem Formulation
+  (No dedicated folder or code — see submission/FINAL_REPORT_TEMPLATE.md, Sections 1-3)
+
+TASK 2 — Data Collection and Ingestion
+  Folder:     dataCollectionIngestion/
+  Scripts:    scripts/ingest_ratings.py, ingest_products.py,
+              mock_api_server.py, build_source_files.py, ingestion_utils.py
+  Logs:       logs/ingestion.log
+  Dataset note: DATASET.md
+  Data:       data/source/ (input)
+  Run:        python dataCollectionIngestion/scripts/ingest_ratings.py
+              python dataCollectionIngestion/scripts/ingest_products.py
+              python dataCollectionIngestion/scripts/ingest_products.py --loop --interval-seconds 3600   (periodic mode)
+
+TASK 3 — Raw Data Storage
+  Data:       data/raw/<source>/<type>/dt=YYYY-MM-DD/*.parquet
+  Docs:       data/raw/README.md
+  DVC:        data/raw.dvc
+  View:       python data_reader.py raw
+
+TASK 4 — Data Profiling and Validation
+  Folder:     dataProfilingValidation/
+  Script:     validate.py, md_to_pdf.py
+  Output:     data/reports/quality/data_quality_report.*
+  View:       python data_reader.py quality
+
+TASK 5 — Data Preparation
+  Folder:     dataPreparation/
+  Script:     prepare_and_eda.py
+  Output:     data/processed/*.parquet, data/reports/eda/*.png
+  DVC:        data/processed.dvc
+  View:       python data_reader.py processed
+
+TASK 6 — Feature Engineering and Transformation
+  Folder:     featureEngineeringTransformation/
+  Schema:     schema.sql
+  Script:     build_features.py
+  Output:     data/features/recomart_features.db (SQLite)
+  View:       python data_reader.py features
+
+TASK 7 — Feature Store
+  Folder:     featureStore/
+  Config:     feature_repo/ (feature_store.yaml, definitions.py)
+  Scripts:    export_for_feast.py, retrieval_demo.py
+  Docs:       FEATURES.md
+
+TASK 8 — Data Versioning and Lineage
+  Docs:       data/README.md
+  DVC:        data/raw.dvc, data/processed.dvc
+  Note:       Git + DVC initialized locally, nothing committed yet (by design)
+
+TASK 9 — Model Training and Evaluation
+  Folder:     modelTrainingEvaluation/
+  Script:     train.py (SVD collaborative filtering, MLflow tracked)
+  Inference:  inference_api.py  (GET /recommend/<user_id> — live serving)
+  Output:     data/reports/model/model_performance_report.md, data/models/mlflow.db, data/models/svd_model.pkl
+  Run:        python modelTrainingEvaluation/train.py
+              python modelTrainingEvaluation/inference_api.py   (then curl localhost:5060/recommend/1)
+
+TASK 10 — Pipeline Orchestration
+  Folder:     pipelineOrchestration/
+  DAG:        dags/recomart_pipeline_dag.py (Airflow, @daily)
+  Docs:       README.md
+  Proof:      logs/successful_dag_run.log (10/10 tasks SUCCESS)
+
+SUBMISSION (assignment's own Section 12)
+  Folder:        submission/
+  Final report:  FINAL_REPORT_TEMPLATE.md (fill in team names, screenshots, Drive links, then convert to PDF)
+
+NOTE: Tasks 1, 3, and 8 have no dedicated code folder (nothing to run for
+them beyond what Tasks 2/5/9 already produce), so their docs-only folders
+(problemFormulation/, rawDataStorage/, dataVersioningLineage/) were removed
+and their README content moved to sit next to the relevant data
+(data/raw/README.md, data/README.md) instead of being empty/near-empty
+top-level folders.
+
+ROOT-LEVEL HELPERS
+  data_reader.py       — quick way to inspect raw/processed/features/quality data
+  ASSIGNMENT_MAPPING.txt — this file
+
+NOT YET DONE (needs you personally):
+  - Fill team member names/IDs into the report
+  - Record 5-10 min demo video
+  - Zip the project, upload video + zip to Google Drive (link accessible to any BITS ID)
+  - Decide whether/when to git commit (nothing has been committed so far)
